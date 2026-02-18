@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Course</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #34495e;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Edit Course</h2>
+
+<div class="form-box">
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Course Title</label>
+        <input type="text" name="title" value="{{ course.title }}" required>
+
+        <label>Description</label>
+        <textarea name="description" required>{{ course.description }}</textarea>
+
+        <button type="submit">Update Course</button>
+    </form>
+</div>
+
+</body>
+</html>

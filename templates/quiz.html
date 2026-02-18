@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial;
+            background: #f4f6f9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .quiz-card h3 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        label:hover {
+            background: #eef2ff;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result-box {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .score {
+            font-size: 28px;
+            color: #1cc88a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>{{ course.title }} - Quiz</h2>
+
+{% if show_result %}
+
+    <div class="result-box">
+        <h2>Quiz Completed 🎉</h2>
+        <div class="score">
+            Your Score: {{ score }} / {{ total }}
+        </div>
+        <br>
+        <a href="{% url 'dashboard' %}">
+            <button>Back to Dashboard</button>
+        </a>
+    </div>
+
+{% else %}
+
+<form method="post">
+    {% csrf_token %}
+
+    {% for question in questions %}
+        <div class="quiz-card">
+            <h3>{{ forloop.counter }}. {{ question.text }}</h3>
+
+            <label>
+                <input type="radio" name="{{ question.id }}" value="1">
+                {{ question.option1 }}
+            </label>
+
+            <label>
+                <input type="radio" name="{{ question.id }}" value="2">
+                {{ question.option2 }}
+            </label>
+
+            <label>
+                <input type="radio" name="{{ question.id }}" value="3">
+                {{ question.option3 }}
+            </label>
+
+            <label>
+                <input type="radio" name="{{ question.id }}" value="4">
+                {{ question.option4 }}
+            </label>
+        </div>
+    {% endfor %}
+
+    <button type="submit">Submit Quiz</button>
+</form>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

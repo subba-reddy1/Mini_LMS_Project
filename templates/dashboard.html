@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini LMS Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #4e73df, #1cc88a);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .navbar form button {
+            background: white;
+            color: #333;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #4e73df;
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Course Card */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .card button {
+            margin-top: 10px;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: #4e73df;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #e74a3b;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #1cc88a;
+            color: white;
+        }
+
+        .btn-primary:hover,
+        .btn-danger:hover,
+        .btn-success:hover {
+            opacity: 0.9;
+        }
+
+        .create-btn {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Mini LMS</h2>
+    <div>
+        Welcome <b>{{ request.user.username }}</b>
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="role-badge">
+        {{ role|title }} Dashboard
+    </div>
+
+    {% if role == "teacher" %}
+        <a href="{% url 'course-create-page' %}">
+            <button class="btn-success create-btn">+ Create New Course</button>
+        </a>
+    {% endif %}
+
+    {% for course in courses %}
+        <div class="card">
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description }}</p>
+
+            {% if role == "student" %}
+                <a href="{% url 'quiz-page' course.id %}">
+                    <button class="btn-primary">Attempt Quiz</button>
+                </a>
+            {% endif %}
+
+            {% if role == "teacher" %}
+                <a href="{% url 'course-edit-page' course.id %}">
+                    <button class="btn-primary">Edit</button>
+                </a>
+                <a href="{% url 'course-delete-page' course.id %}">
+                    <button class="btn-danger">Delete</button>
+                </a>
+                <a href="{% url 'create-test' course.id %}">
+    <button style="background:green;color:white;">
+        Create Test
+    </button>
+</a>
+
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No courses available.</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

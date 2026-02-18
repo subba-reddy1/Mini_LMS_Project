@@ -1,0 +1,7 @@
+<h2>Create Test for {{ course.title }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Test Title" required>
+    <button type="submit">Create Test</button>
+</form>
